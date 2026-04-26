@@ -5,7 +5,7 @@ import MobileCards from './MobileCards'
 
 let JqxGrid = null
 
-export default function ProductGrid() {
+export default function ProductGridClient() {
 
   const rowsRef = useRef([])
   const gridRef = useRef(null)
@@ -17,7 +17,6 @@ export default function ProductGrid() {
   const [isClient, setIsClient] = useState(false)
   const groupFieldRef = useRef('AgeGroup')
 
-  // Load jqwidgets only on client
   useEffect(() => {
     const loadJqx = async () => {
       const mod = await import('jqwidgets-scripts/jqwidgets-react-tsx/jqxgrid')
@@ -74,8 +73,7 @@ export default function ProductGrid() {
 
   const cellsrenderer = useMemo(() => {
     return (row, column, value) => {
-      const rowData = gridRef.current?.getrowdata(row)
-      const age = rowData?.Age
+      const age = rowsRef.current[row]?.Age
       let color = 'black'
       if (age >= 50) color = 'red'
       else if (column === 'Age') color = 'green'
@@ -92,7 +90,7 @@ export default function ProductGrid() {
         </span>
       `
     }
-  }, [])
+  }, [rows])
 
   const handleCellValueChanged = (event) => {
     clearTimeout(timeoutRef.current)
@@ -191,7 +189,6 @@ export default function ProductGrid() {
     container.appendChild(select)
   }, [])
 
-  // Don't render anything until client is ready
   if (!isClient || isMobile === null) {
     return <div style={{ padding: '20px', textAlign: 'center' }}>Loading...</div>
   }
