@@ -1,18 +1,58 @@
 @import "tailwindcss";
 
-
- /* .jqx-widget-header {
-    background: #6300ed !important;
-    color: white !important;
-    border-color: #c5c5c5;
+:root {
+  --app-font: var(--font-inter), system-ui, sans-serif;
 }
 
-input[type="text"].jqx-input, input[type="password"].jqx-input {
+/* global */
+html, body {
+  font-family: var(--app-font) !important;
+}
+
+/* safety fallback */
+* {
+  font-family: var(--app-font) !important;
+}
+
+
+.jqx-widget,
+.jqx-widget-content,
+.jqx-grid,
+.jqx-grid-cell,
+.jqx-grid-column-header,
+.jqx-grid-group-cell,
+.jqx-grid-toolbar,
+.jqx-fill-state-normal,
+.jqx-item,
+.jqx-listitem-element,
+.jqx-grid-cell span,
+.jqx-grid-cell div {
+  font-family: var(--app-font) !important;
+}
+
+
+
+
+
+input[type="text"].jqx-input,
+input[type="password"].jqx-input {
   color: black !important;
-} */
+}
 
+.jqx-widget-header {
+  background: #6300ed !important;
+  color: white !important;
+}
 
+.jqx-fill-state-normal {
+  background: #ffffff;
+  /* color: #aaa; */
+  color: #808080;
+}
 
+.jqx-grid-column-menubutton {
+    filter: brightness(10);
+}
 
 .cardContainer {
   display: grid;
@@ -23,7 +63,7 @@ input[type="text"].jqx-input, input[type="password"].jqx-input {
 .card {
   border-radius: 6px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   border: 1px solid #e0e0e0;
 }
 
@@ -64,3 +104,69 @@ input[type="text"].jqx-input, input[type="password"].jqx-input {
   white-space: nowrap; */
 }
 
+
+/* ---------------------------------------- */
+.grid-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  height: 100%;
+  width: 100%;
+  padding: 0px 10px;
+}
+
+/* Button */
+.add-btn {
+  padding: 6px 14px;
+  background: white;
+  color: #6300ed;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.add-btn:hover {
+  background: #4b00b5;
+  /* background: #aaa; */
+  color: white;
+}
+
+/* Group wrapper */
+.group-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.label {
+  font-size: 13px;
+  color: white;
+}
+
+.group-list {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.group-list li {
+  cursor: pointer;
+  border: 1px solid #6300ed;
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: 13px;
+  transition: all .3s;
+}
+
+.group-list li:hover {
+  background: #eee9ff;
+  color: #6300ed;
+}
+
+.group-list li.active {
+  background: white;
+  color: #6300ed;
+}

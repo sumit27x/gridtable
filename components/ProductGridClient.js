@@ -15,7 +15,8 @@ export default function ProductGridClient() {
   const [rows, setRows] = useState([])
   const [isMobile, setIsMobile] = useState(null)
   const [isClient, setIsClient] = useState(false)
-  const groupFieldRef = useRef('AgeGroup')
+  // const groupFieldRef = useRef('AgeGroup')
+  const groupFieldRef = useRef('')
 
   useEffect(() => {
     const loadJqx = async () => {
@@ -130,64 +131,218 @@ export default function ProductGridClient() {
     }
   }
 
-  const rendertoolbar = useCallback((toolbar) => {
-    const container = document.createElement('div')
-    container.style.cssText = 'margin: 5px; display: flex; align-items: center; gap: 10px;'
-    toolbar[0].appendChild(container)
+  // const rendertoolbar = useCallback((toolbar) => {
+  //   const container = document.createElement('div')
+  //   container.style.cssText = 'margin: 5px; display: flex; align-items: center; gap: 10px;'
+  //   toolbar[0].appendChild(container)
 
-    const addRowBtn = document.createElement('button')
-    addRowBtn.innerText = 'Add New Row'
-    addRowBtn.style.cssText = 'padding: 5px 12px; cursor: pointer;background: #6300ed;color: white;border-radius: 5px;'
-    addRowBtn.onclick = () => {
-      if (isAddingRow.current) return
-      isAddingRow.current = true
-      const maxId = rowsRef.current.length > 0
-        ? Math.max(...rowsRef.current.map(r => r.id))
-        : 0
-      const newRow = {
-        id: maxId + 1,
-        UserName: '', Email: '', Contact: '',
-        DOB: new Date().toISOString(),
-        Age: 0, Location: '',
-        AgeGroup: 'Below 50',
-        isNew: true
-      }
-      rowsRef.current = [...rowsRef.current, { id: maxId + 1 }]
-      gridRef.current.addrow(null, newRow)
-      setTimeout(() => { isAddingRow.current = false }, 500)
+  //   const addRowBtn = document.createElement('button')
+  //   addRowBtn.innerText = 'Add New Row'
+  //   addRowBtn.style.cssText = 'padding: 5px 12px; cursor: pointer;background: white;color: #6300ed;border-radius: 5px;'
+  //   addRowBtn.onclick = () => {
+  //     if (isAddingRow.current) return
+  //     isAddingRow.current = true
+  //     const maxId = rowsRef.current.length > 0
+  //       ? Math.max(...rowsRef.current.map(r => r.id))
+  //       : 0
+  //     const newRow = {
+  //       id: maxId + 1,
+  //       UserName: '', Email: '', Contact: '',
+  //       DOB: new Date().toISOString(),
+  //       Age: 0, Location: '',
+  //       AgeGroup: 'Below 50',
+  //       isNew: true
+  //     }
+  //     rowsRef.current = [...rowsRef.current, { id: maxId + 1 }]
+  //     gridRef.current.addrow(null, newRow)
+  //     setTimeout(() => { isAddingRow.current = false }, 500)
+  //   }
+
+  //   const label = document.createElement('span')
+  //   label.innerText = 'Group By:'
+  //   label.style.cssText = 'margin-left: 15px; font-size: 13px;'
+
+  //   const select = document.createElement('select')
+  //   select.style.cssText = 'padding: 4px 8px; cursor: pointer; font-size: 13px;border-bottom: 1px solid;outline: none;'
+
+  //   const options = [
+  //     { value: '', label: 'None' },
+  //     { value: 'AgeGroup', label: 'Age Group' },
+  //     { value: 'Location', label: 'Location' },
+  //     { value: 'UserName', label: 'User Name' },
+  //   ]
+
+  //   options.forEach(opt => {
+  //     const el = document.createElement('option')
+  //     el.value = opt.value
+  //     el.innerText = opt.label
+  //     if (opt.value === groupFieldRef.current) el.selected = true
+  //     select.appendChild(el)
+  //   })
+
+  //   select.onchange = (e) => {
+  //     groupFieldRef.current = e.target.value
+  //     applyGrouping()
+  //   }
+
+  //   container.appendChild(addRowBtn)
+  //   container.appendChild(label)
+  //   container.appendChild(select)
+  // }, [])
+
+
+
+//   const rendertoolbar = useCallback((toolbar) => {
+//     toolbar[0].innerHTML = ''   // 🔥 clear previous toolbar
+//   const container = document.createElement('div')
+//   container.className = 'grid-toolbar'
+
+//   container.innerHTML = `
+//     <button class="add-btn">+ Add Row</button>
+
+//     <div class="group-wrapper">
+//       <span class="label">Group By:</span>
+
+//       <div class="custom-dropdown">
+//         <div class="dropdown-selected">Select</div>
+//         <ul class="dropdown-list">
+//           <li data-value="">None</li>
+//           <li data-value="AgeGroup">Age Group</li>
+//           <li data-value="Location">Location</li>
+//           <li data-value="UserName">User Name</li>
+//         </ul>
+//       </div>
+//     </div>
+//   `
+
+//   toolbar[0].appendChild(container)
+
+//   // 🔹 Add row logic
+//   const addBtn = container.querySelector('.add-btn')
+//   addBtn.onclick = () => {
+//     if (isAddingRow.current) return
+//     isAddingRow.current = true
+
+//     const maxId = rowsRef.current.length > 0
+//       ? Math.max(...rowsRef.current.map(r => r.id))
+//       : 0
+
+//     const newRow = {
+//       id: maxId + 1,
+//       UserName: '', Email: '', Contact: '',
+//       DOB: new Date().toISOString(),
+//       Age: 0, Location: '',
+//       AgeGroup: 'Below 50',
+//       isNew: true
+//     }
+
+//     rowsRef.current = [...rowsRef.current, { id: maxId + 1 }]
+//     gridRef.current.addrow(null, newRow)
+
+//     setTimeout(() => { isAddingRow.current = false }, 500)
+//   }
+
+//   // 🔹 Custom dropdown logic
+//   const dropdown = container.querySelector('.custom-dropdown')
+//   const selected = dropdown.querySelector('.dropdown-selected')
+//   const list = dropdown.querySelector('.dropdown-list')
+
+//   selected.onclick = () => {
+//     list.classList.toggle('show')
+//   }
+
+//   list.querySelectorAll('li').forEach(item => {
+//     item.onclick = () => {
+//       const value = item.getAttribute('data-value')
+//       selected.innerText = item.innerText
+//       list.classList.remove('show')
+
+//       groupFieldRef.current = value
+//       applyGrouping()
+//     }
+//   })
+
+//   // close on outside click
+//   document.addEventListener('click', (e) => {
+//     if (!dropdown.contains(e.target)) {
+//       list.classList.remove('show')
+//     }
+//   })
+
+// }, [])
+
+
+const rendertoolbar = useCallback((toolbar) => {
+  toolbar[0].innerHTML = ''
+
+  const container = document.createElement('div')
+  container.className = 'grid-toolbar'
+
+  container.innerHTML = `
+    <button class="add-btn">+ Add Row</button>
+
+<div class="group-wrapper">
+  <span class="label">Group By:</span>
+
+  <ul class="group-list">
+    <li data-value="" class="active">None</li>
+    <li data-value="AgeGroup">Age Group</li>
+    <li data-value="Location">Location</li>
+    <li data-value="UserName">User Name</li>
+  </ul>
+</div>
+  `
+
+  toolbar[0].appendChild(container)
+
+  const addBtn = container.querySelector('.add-btn')
+  addBtn.onclick = () => {
+    if (isAddingRow.current) return
+    isAddingRow.current = true
+
+    const maxId = rowsRef.current.length > 0
+      ? Math.max(...rowsRef.current.map(r => r.id))
+      : 0
+
+    const newRow = {
+      id: maxId + 1,
+      UserName: '',
+      Email: '',
+      Contact: '',
+      DOB: new Date().toISOString(),
+      Age: 0,
+      Location: '',
+      AgeGroup: 'Below 50',
+      isNew: true
     }
 
-    const label = document.createElement('span')
-    label.innerText = 'Group By:'
-    label.style.cssText = 'margin-left: 15px; font-size: 13px;'
+    rowsRef.current = [...rowsRef.current, { id: maxId + 1 }]
+    gridRef.current.addrow(null, newRow)
 
-    const select = document.createElement('select')
-    select.style.cssText = 'padding: 4px 8px; cursor: pointer; font-size: 13px;'
+    setTimeout(() => {
+      isAddingRow.current = false
+    }, 500)
+  }
 
-    const options = [
-      { value: '', label: 'None' },
-      { value: 'AgeGroup', label: 'Age Group' },
-      { value: 'Location', label: 'Location' },
-      { value: 'UserName', label: 'User Name' },
-    ]
+const list = container.querySelector('.group-list')
 
-    options.forEach(opt => {
-      const el = document.createElement('option')
-      el.value = opt.value
-      el.innerText = opt.label
-      if (opt.value === groupFieldRef.current) el.selected = true
-      select.appendChild(el)
-    })
+list.querySelectorAll('li').forEach(item => {
+  item.onclick = () => {
+    list.querySelectorAll('li').forEach(li => li.classList.remove('active'))
 
-    select.onchange = (e) => {
-      groupFieldRef.current = e.target.value
-      applyGrouping()
-    }
+    item.classList.add('active')
 
-    container.appendChild(addRowBtn)
-    container.appendChild(label)
-    container.appendChild(select)
-  }, [])
+    const value = item.getAttribute('data-value')
+
+    groupFieldRef.current = value
+    applyGrouping()
+  }
+})
+  // Prevent multiple bindings
+  // document.removeEventListener('click', handleOutsideClick)
+  // document.addEventListener('click', handleOutsideClick)
+
+}, [])
 
   if (!isClient || isMobile === null) {
     return <div style={{ padding: '20px', textAlign: 'center' }}>Loading...</div>
