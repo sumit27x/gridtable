@@ -1,4 +1,4 @@
-import ProductGrid from "@/components/ProductGrid";
+import ProductGrid from "@/components/ProductGridClient";
 
 export default function Home() {
   return (
